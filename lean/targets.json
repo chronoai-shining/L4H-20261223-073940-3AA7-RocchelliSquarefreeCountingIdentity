@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "a1559e7728a9a304f2c7f92e221f4336a4d558a5f3521212e68a43e13f9dbbc8",
-      "source": {
-        "revision": "ec084ea5f23430e9d2e64b8216e0ed46f5dcba4a",
-        "path": "README.md",
-        "sha256": "f28c0a76d85b95e4e7d3f81b22f17f884db4ceb287bf294b281c661c279aa150",
-        "authors": [
-          "Alain Rocchelli"
-        ],
-        "locator": "OEIS A401609, revision fifteen, lines five through seven. Counting via A005117 and the squarefree divisor condition.",
-        "prior_credit": "Alain Rocchelli gives the count by squarefree indices in A401609. Sean A. Irvine corrected the first term in revision twelve. A005117 orders the positive squarefree integers."
-      },
       "reading": {
         "en": {
           "statement": "For $n\\ge 1$, let $p_n$ be the $n$th prime and put $P_n=\\prod_{j=1}^n p_j$. For each positive divisor $d$ of $P_n$ with $d<p_n$, form the integer $P_n/d-d$. Let $a(n)$ be the number of distinct primes among these differences.\n\nEvery such divisor $d$ is squarefree, meaning that no square greater than one divides it. Let $s_k$ be the $k$th positive squarefree integer, starting with $s_1=1$. For every $n\\ge 1$,\n$$a(n)=\\#\\{k\\ge 1:s_k<p_n,\\ P_n/s_k-s_k\\text{ is prime}\\}.$$",
@@ -35,7 +23,43 @@
           "title": "用小于末个素数的无平方因子数计算素数差的个数",
           "value": "这条等式逐项比较两种计数方式，也包括两边都为零的情形。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "A005117 lists each positive squarefree integer exactly once. Its indices may be replaced by the values themselves. The equality after multiplication by the positive candidate exactly expresses the quotient condition.",
+        "correspondence": {
+          "conclusion": "All eligible divisors are squarefree and the two counts coincide.",
+          "correspondence": "The prime enumeration in the declaration starts at zero. The product uses exactly the first n indices. A prime plus the divisor must equal the complementary divisor, so this comparison avoids truncated subtraction. Set cardinality counts distinct prime values. The divisor bound makes the sets finite. A005117 lists each positive squarefree integer exactly once. Its indices may be replaced by the values themselves. The equality after multiplication by the positive candidate exactly expresses the quotient condition.",
+          "definitions": "Use positive indices and positive divisors strictly smaller than the last prime. Count prime values without multiplicity. The difference is taken in the integers.",
+          "hypotheses": "Every positive integer index. Squarefree means divisible by no square greater than one.",
+          "reviewer": "site-review-ku9_eYvUkfp2qI9XyaSblsu8NOBE26o1t5H_Dj8hQVc",
+          "scope": "A005117 lists each positive squarefree integer exactly once. Its indices may be replaced by the values themselves. The equality after multiplication by the positive candidate exactly expresses the quotient condition.",
+          "source_statement": "For $n\\ge 1$, let $p_n$ be the $n$th prime and put $P_n=\\prod_{j=1}^n p_j$. For each positive divisor $d$ of $P_n$ with $d<p_n$, form the integer $P_n/d-d$. Let $a(n)$ be the number of distinct primes among these differences.\n\nEvery such divisor $d$ is squarefree, meaning that no square greater than one divides it. Let $s_k$ be the $k$th positive squarefree integer, starting with $s_1=1$. For every $n\\ge 1$,\n$$a(n)=\\#\\{k\\ge 1:s_k<p_n,\\ P_n/s_k-s_k\\text{ is prime}\\}.$$"
+        },
+        "dependencies": "Natural numbers, the increasing enumeration of primes, finite products, divisibility, squarefreeness, set cardinality and list indexing.",
+        "domains": "Use positive indices and positive divisors strictly smaller than the last prime. Count prime values without multiplicity. The difference is taken in the integers.",
+        "evidence": {
+          "audit_sha256": "a2e5dd458529e4d81dce34ed59c3e28240c0b387599585834ed0a82c420603dc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "07010d1290ec39e084e36fd1d0967733d64378a9c2fddaa786b4c3d6af63f736"
+        },
+        "nonvacuity": "The first squarefree integer is one. At the third index the admissible values are one, two and three.",
+        "preparer": "site-publication-ec084ea5f23430e9d2e64b8216e0ed46f5dcba4a",
+        "reviewer": "site-review-ku9_eYvUkfp2qI9XyaSblsu8NOBE26o1t5H_Dj8hQVc",
+        "source_sha256": "f28c0a76d85b95e4e7d3f81b22f17f884db4ceb287bf294b281c661c279aa150",
+        "target_digest": "a1559e7728a9a304f2c7f92e221f4336a4d558a5f3521212e68a43e13f9dbbc8"
+      },
+      "source": {
+        "authors": [
+          "Alain Rocchelli"
+        ],
+        "locator": "OEIS A401609, revision fifteen, lines five through seven. Counting via A005117 and the squarefree divisor condition.",
+        "path": "README.md",
+        "prior_credit": "Alain Rocchelli gives the count by squarefree indices in A401609. Sean A. Irvine corrected the first term in revision twelve. A005117 orders the positive squarefree integers.",
+        "revision": "ec084ea5f23430e9d2e64b8216e0ed46f5dcba4a",
+        "sha256": "f28c0a76d85b95e4e7d3f81b22f17f884db4ceb287bf294b281c661c279aa150"
+      },
+      "state": "ready",
+      "target_digest": "a1559e7728a9a304f2c7f92e221f4336a4d558a5f3521212e68a43e13f9dbbc8"
     }
   }
 }
