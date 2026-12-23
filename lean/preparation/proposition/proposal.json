@@ -1,0 +1,135 @@
+{
+  "clauses": [
+    {
+      "excerpt": "prime(n)",
+      "id": "prime",
+      "lean_fragment": "Nat.nth Nat.Prime (n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n-th primorial",
+      "id": "primorial",
+      "lean_fragment": "((List.range n).map (fun i => Nat.nth Nat.Prime i)).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is a divisor of P(n)",
+      "id": "divisor",
+      "lean_fragment": "0 < d ∧ d ∣ rocchelliProduct n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d<prime(n)",
+      "id": "bound",
+      "lean_fragment": "d < rocchelliPrime n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P(n)/d - d",
+      "id": "difference",
+      "lean_fragment": "r + d = rocchelliProduct n / d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "distinct primes",
+      "id": "primes",
+      "lean_fragment": "Nat.Prime r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Number of distinct primes",
+      "id": "count",
+      "lean_fragment": "(rocchelliPrimes n).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d is a squarefree number",
+      "id": "squarefree",
+      "lean_fragment": "rocchelliDivisor n d → Squarefree d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "number of integers k",
+      "id": "index",
+      "lean_fragment": "Set.ncard {d : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A005117(k)<prime(n)",
+      "id": "strict",
+      "lean_fragment": "0 < d ∧ d < rocchelliPrime n ∧ Squarefree d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A002110(n)/A005117(k)-A005117(k) prime",
+      "id": "primevalue",
+      "lean_fragment": "Nat.Prime r ∧ (r + d) * d = rocchelliProduct n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-ec084ea5f23430e9d2e64b8216e0ed46f5dcba4a",
+  "reading": {
+    "en": {
+      "contribution": "This identity compares two counting rules for each index, including the rows where both counts vanish.",
+      "credit": "Alain Rocchelli gives the count by squarefree indices in A401609. Sean A. Irvine corrected the first term in revision twelve. A005117 orders the positive squarefree integers.",
+      "motivation": "The definition counts distinct prime outputs. The alternative description counts inputs. Do the two counts agree?",
+      "statement": "For $n\\ge 1$, let $p_n$ be the $n$th prime and put $P_n=\\prod_{j=1}^n p_j$. For each positive divisor $d$ of $P_n$ with $d<p_n$, form the integer $P_n/d-d$. Let $a(n)$ be the number of distinct primes among these differences.\n\nEvery such divisor $d$ is squarefree, meaning that no square greater than one divides it. Let $s_k$ be the $k$th positive squarefree integer, starting with $s_1=1$. For every $n\\ge 1$,\n$$a(n)=\\#\\{k\\ge 1:s_k<p_n,\\ P_n/s_k-s_k\\text{ is prime}\\}.$$",
+      "title": "Counting prime differences using squarefree integers below the last prime"
+    },
+    "zh": {
+      "contribution": "这条等式逐项比较两种计数方式，也包括两边都为零的情形。",
+      "credit": "Alain Rocchelli 在 A401609 中给出了按无平方因子数下标计数的方法。Sean A. Irvine 在第十二版中修正了首项。A005117 按大小列出所有正的无平方因子数。",
+      "motivation": "定义数的是不同的素数值，另一种表述数的是输入下标。这两种计数能否相符？",
+      "statement": "对正整数 $n$，记第 $n$ 个素数为 $p_n$，令 $P_n=\\prod_{j=1}^n p_j$。对 $P_n$ 的每个满足 $d<p_n$ 的正约数 $d$，计算整数 $P_n/d-d$。用 $a(n)$ 表示这些差中不同素数的个数。\n\n每个这样的约数 $d$ 都是无平方因子数，即没有大于一的平方数整除它。把所有正的无平方因子数从小到大排列成 $s_1,s_2,\\ldots$，其中 $s_1=1$。对每个 $n\\ge 1$，都有\n$$a(n)=\\#\\{k\\ge 1:s_k<p_n,\\ P_n/s_k-s_k\\text{ 为素数}\\}.$$",
+      "title": "用小于末个素数的无平方因子数计算素数差的个数"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-073940-3AA7-RocchelliSquarefreeCountingIdentity",
+  "review_scope": {
+    "boundary_cases": "A005117 lists each positive squarefree integer exactly once. Its indices may be replaced by the values themselves. The equality after multiplication by the positive candidate exactly expresses the quotient condition.",
+    "correspondence": {
+      "conclusion": "All eligible divisors are squarefree and the two counts coincide.",
+      "correspondence": "The prime enumeration in the declaration starts at zero. The product uses exactly the first n indices. A prime plus the divisor must equal the complementary divisor, so this comparison avoids truncated subtraction. Set cardinality counts distinct prime values. The divisor bound makes the sets finite. A005117 lists each positive squarefree integer exactly once. Its indices may be replaced by the values themselves. The equality after multiplication by the positive candidate exactly expresses the quotient condition.",
+      "definitions": "Use positive indices and positive divisors strictly smaller than the last prime. Count prime values without multiplicity. The difference is taken in the integers.",
+      "hypotheses": "Every positive integer index. Squarefree means divisible by no square greater than one.",
+      "reviewer": "site-review-ku9_eYvUkfp2qI9XyaSblsu8NOBE26o1t5H_Dj8hQVc",
+      "scope": "A005117 lists each positive squarefree integer exactly once. Its indices may be replaced by the values themselves. The equality after multiplication by the positive candidate exactly expresses the quotient condition.",
+      "source_statement": "For $n\\ge 1$, let $p_n$ be the $n$th prime and put $P_n=\\prod_{j=1}^n p_j$. For each positive divisor $d$ of $P_n$ with $d<p_n$, form the integer $P_n/d-d$. Let $a(n)$ be the number of distinct primes among these differences.\n\nEvery such divisor $d$ is squarefree, meaning that no square greater than one divides it. Let $s_k$ be the $k$th positive squarefree integer, starting with $s_1=1$. For every $n\\ge 1$,\n$$a(n)=\\#\\{k\\ge 1:s_k<p_n,\\ P_n/s_k-s_k\\text{ is prime}\\}.$$"
+    },
+    "dependencies": "Natural numbers, the increasing enumeration of primes, finite products, divisibility, squarefreeness, set cardinality and list indexing.",
+    "domains": "Use positive indices and positive divisors strictly smaller than the last prime. Count prime values without multiplicity. The difference is taken in the integers.",
+    "nonvacuity": "The first squarefree integer is one. At the third index the admissible values are one, two and three.",
+    "preparer": "site-publication-ec084ea5f23430e9d2e64b8216e0ed46f5dcba4a",
+    "reviewer": "site-review-ku9_eYvUkfp2qI9XyaSblsu8NOBE26o1t5H_Dj8hQVc",
+    "source_sha256": "f28c0a76d85b95e4e7d3f81b22f17f884db4ceb287bf294b281c661c279aa150",
+    "target_digest": "a1559e7728a9a304f2c7f92e221f4336a4d558a5f3521212e68a43e13f9dbbc8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alain Rocchelli"
+    ],
+    "locator": "OEIS A401609, revision fifteen, lines five through seven. Counting via A005117 and the squarefree divisor condition.",
+    "path": "README.md",
+    "prior_credit": "Alain Rocchelli gives the count by squarefree indices in A401609. Sean A. Irvine corrected the first term in revision twelve. A005117 orders the positive squarefree integers.",
+    "revision": "ec084ea5f23430e9d2e64b8216e0ed46f5dcba4a",
+    "sha256": "f28c0a76d85b95e4e7d3f81b22f17f884db4ceb287bf294b281c661c279aa150"
+  },
+  "source_digest": "f28c0a76d85b95e4e7d3f81b22f17f884db4ceb287bf294b281c661c279aa150",
+  "sources": {
+    "README.md": {
+      "sha256": "f28c0a76d85b95e4e7d3f81b22f17f884db4ceb287bf294b281c661c279aa150"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.Data.Nat.Nth\nimport Mathlib.Data.Set.Card\nimport Mathlib.Algebra.Squarefree.Basic\n\nnoncomputable def rocchelliPrime (n : ℕ) : ℕ := Nat.nth Nat.Prime (n - 1)\n\nnoncomputable def rocchelliProduct (n : ℕ) : ℕ :=\n  ((List.range n).map (fun i => Nat.nth Nat.Prime i)).prod\n\ndef rocchelliDivisor (n d : ℕ) : Prop :=\n  0 < d ∧ d ∣ rocchelliProduct n ∧ d < rocchelliPrime n\n\ndef rocchelliPrimes (n : ℕ) : Set ℕ :=\n  {r | Nat.Prime r ∧ ∃ d : ℕ, rocchelliDivisor n d ∧ r + d = rocchelliProduct n / d}\n\nnoncomputable def rocchelliCount (n : ℕ) : ℕ := (rocchelliPrimes n).ncard\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    (∀ d : ℕ, rocchelliDivisor n d → Squarefree d) ∧\n    rocchelliCount n = Set.ncard {d : ℕ | 0 < d ∧ d < rocchelliPrime n ∧ Squarefree d ∧\n      ∃ r : ℕ, Nat.Prime r ∧ (r + d) * d = rocchelliProduct n}\n",
+    "state": "preparing",
+    "target_digest": "a1559e7728a9a304f2c7f92e221f4336a4d558a5f3521212e68a43e13f9dbbc8"
+  },
+  "target_id": "proposition"
+}
